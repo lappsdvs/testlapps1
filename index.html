@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f57c00">
+  <title>Inventori Reagen DVS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="loginView" class="login-shell">
+  <form id="loginForm" class="login-card" autocomplete="off">
+    <div class="brand">
+      <img src="assets/logo-dvs.png" alt="Logo Jabatan Perkhidmatan Veterinar">
+      <h1>Sistem Inventori Reagen & Bahan</h1>
+      <p>Secure role-based access</p>
+    </div>
+    <div class="field"><label for="role">Role</label><select id="role"><option>USER</option><option>ADMIN</option></select></div>
+    <div class="field"><label for="username">Username</label><input id="username" required autocomplete="username"></div>
+    <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" required autocomplete="current-password"><button class="icon-btn" id="togglePassword" type="button">Show</button></div></div>
+    <div class="field"><label>Security check</label><div class="captcha"><strong id="captchaText"></strong><input id="captchaAnswer" inputmode="numeric" required placeholder="Jawapan"></div></div>
+    <button class="primary" type="submit">Log Masuk Selamat</button>
+    <div id="loginError" class="error hidden"></div>
+    <p class="notice">Demo local: ADMIN <b>admin / Admin@123</b>, USER <b>user / User@123</b>. Production mesti gunakan backend, MFA dan server-side role validation.</p>
+  </form>
+</section>
+
+<section id="appView" class="hidden">
+<header class="app-header">
+  <div class="header-brand"><img src="assets/logo-dvs.png" alt="Logo DVS"><div><h1>Inventori Reagen & Bahan Makmal</h1><small>Jabatan Perkhidmatan Veterinar</small></div></div>
+  <div class="header-right"><div class="clock"><b id="liveClock">--:--:--</b><span id="liveDate">Kuala Lumpur</span></div><button class="logout" id="logoutBtn">Logout</button></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="user-chip"><b id="whoami">USER</b><br><small>Authenticated session</small></div>
+    <button class="nav-btn active">📊 Dashboard</button>
+    <button class="nav-btn">🧪 Inventori</button>
+    <button class="nav-btn admin-only" id="addBtn">➕ Tambah Rekod</button>
+    <button class="nav-btn admin-only" id="exportBtn">⬇️ Export JSON</button>
+  </aside>
+  <main>
+    <section class="hero"><h2>Selamat datang, <span id="welcomeName">User</span></h2><p>Pantau stok, tarikh luput dan lokasi penyimpanan melalui satu dashboard.</p></section>
+    <section class="kpis">
+      <div class="kpi"><span>Jumlah Rekod</span><strong id="kpiTotal">0</strong></div>
+      <div class="kpi"><span>Aktif</span><strong id="kpiActive">0</strong></div>
+      <div class="kpi"><span>Perlu Perhatian</span><strong id="kpiAttention">0</strong></div>
+      <div class="kpi"><span>Jumlah Kuantiti</span><strong id="kpiQty">0</strong></div>
+    </section>
+    <section class="grid2">
+      <div class="panel"><h3>Carta Pie 3D — Status Inventori</h3><div class="pie-wrap"><svg id="pieChart" width="360" height="300" viewBox="0 0 360 300" aria-label="Carta status inventori"></svg></div><div id="legend" class="legend"></div></div>
+      <div class="panel"><h3>Senarai Inventori</h3><div class="toolbar"><input id="searchInput" placeholder="Cari nama, kategori atau lokasi..."><select id="statusFilter"><option value="">Semua status</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>No</th><th>Nama</th><th>Kategori</th><th>Kuantiti</th><th>Tarikh Luput</th><th>Lokasi</th><th>Status</th><th class="admin-only">Tindakan</th></tr></thead><tbody id="inventoryBody"></tbody></table></div></div>
+    </section>
+  </main>
+</div>
+</section>
+
+<div id="modal" class="modal hidden"><form id="recordForm" class="modal-card"><h3 id="modalTitle">Tambah Rekod</h3><input type="hidden" id="editIndex"><div class="form-grid">
+<div class="field"><label>Nama</label><input id="fNama" required></div><div class="field"><label>Kategori</label><input id="fKategori" required></div>
+<div class="field"><label>Kuantiti</label><input id="fKuantiti" type="number" min="0" required></div><div class="field"><label>Unit</label><input id="fUnit" required></div>
+<div class="field"><label>Tarikh Terima</label><input id="fTerima" type="date" required></div><div class="field"><label>Tarikh Luput</label><input id="fLuput" type="date" required></div>
+<div class="field"><label>Lokasi</label><input id="fLokasi" required></div><div class="field"><label>Suhu</label><select id="fSuhu" required><option value="">Pilih suhu simpan</option><option value="Suhu Bilik">Suhu Bilik</option><option value="Chill (2–8°C)">Chill (2–8°C)</option><option value="Freeze (-20°C)">Freeze (-20°C)</option></select></div>
+<div class="field"><label>Status</label><select id="fStatus"><option>Aktif</option><option>Akan Luput</option><option>Luput</option><option>Tamat Stok</option><option>Stok Rendah</option></select></div>
+</div><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Batal</button><button type="submit" class="primary">Simpan</button></div></form></div>
+<script src="app.js"></script>
+</body></html>

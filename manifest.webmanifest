@@ -1,0 +1,17 @@
+{
+  "name": "Inventori Reagen DVS",
+  "short_name": "Inventori DVS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071b48",
+  "theme_color": "#f57c00",
+  "description": "PWA inventori reagen dan bahan makmal DVS",
+  "icons": [
+    {
+      "src": "assets/logo-dvs.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
